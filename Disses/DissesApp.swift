@@ -1,32 +1,31 @@
-//
-//  DissesApp.swift
-//  Disses
-//
-//  Created by MacPro on 29.01.2026.
-//
-
 import SwiftUI
-import SwiftData
+import FirebaseCore
 
+// MARK: - Lifecycle Management
+/// Handles system-level events and third-party SDK initializations.
+class AppDelegate: NSObject, UIApplicationDelegate {
+    
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+        
+        // Firebase Cloud Services Configuration
+        FirebaseApp.configure()
+        return true
+    }
+}
+
+// MARK: - Application Root
 @main
 struct DissesApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
+    
+    // MARK: - Adapter
+    /// Integrates the legacy AppDelegate lifecycle with the modern SwiftUI App protocol.
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            // Initial Entry Point: The root of the navigation stack
+            LoginView()
         }
-        .modelContainer(sharedModelContainer)
     }
 }
